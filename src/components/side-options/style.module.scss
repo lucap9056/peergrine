@@ -1,0 +1,97 @@
+.side_options {
+    width: 3.2rem;
+    display: flex;
+    flex-flow: column;
+    background: linear-gradient(10deg, #66452E 0%, #4d2714 100%);
+    padding: 0.5rem;
+    gap: 0.5rem;
+
+    .side_option {
+        position: relative;
+        aspect-ratio: 1;
+        border: solid 0.25rem #C4A78E;
+        border-radius: 100%;
+        background-color: #E4B88A;
+        transition-duration: 125ms;
+
+        .side_option_icon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            svg {
+                font-size: 1.6rem;
+                color: #2f190e;
+            }
+        }
+
+        &::after {
+            content: attr(data-alt);
+            position: absolute;
+            bottom: 0;
+            left: 100%;
+            background-color: #2a1106;
+            padding: 0 0.25rem;
+            line-height: 1.6rem;
+            border-radius: 4px;
+            color: white;
+            pointer-events: none;
+            opacity: 0;
+            transition-duration: 125ms;
+            z-index: 1;
+            text-wrap: nowrap;
+        }
+
+        &[data-notify="true"] {
+            animation: notifyAnimation 2s ease-in-out infinite;
+        }
+
+        @keyframes notifyAnimation {
+
+            0%,
+            100% {
+                border-color: #C4A78E;
+                box-shadow: 0 0 5px 1px transparent, 0 0 10px 1px transparent inset;
+            }
+
+            50% {
+                border-color: #f82d17;
+                box-shadow: 0 0 5px 1px #da3d2c, 0 0 10px 1px #eb8e85 inset;
+            }
+        }
+
+        &:hover {
+            border-color: #9e8570;
+            background-color: #b6916a;
+
+            &::after {
+                opacity: 1;
+            }
+        }
+
+    }
+
+
+    @media (max-width: 48em) {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        &[data-name=""] {
+            display: none;
+        }
+    }
+}

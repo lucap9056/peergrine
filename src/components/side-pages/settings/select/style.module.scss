@@ -1,0 +1,42 @@
+.select {
+    position: relative;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin: 0.625rem;
+
+    .select_selection {
+        padding: 0.5rem;
+        cursor: pointer;
+        background-color: #d0a279;
+        color: #503122;
+        font-weight: bold;
+    }
+
+
+    .select_menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #743d22;
+        border-radius: 4px;
+        z-index: 1;
+        overflow: hidden;
+        height: 0;
+        transition-duration: 125ms;
+
+        &[data-visibled="true"] {
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+    }
+
+    .select_item {
+        padding: 0.5rem;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #59311d;
+        }
+    }
+}

@@ -1,0 +1,20 @@
+.side_page {
+    max-width: auto;
+    overflow-x: scroll;
+    background-color: #654F3A;
+    transition-duration: 125ms;
+
+    @media (max-width: 48em) {
+        position: absolute;
+        top: 0;
+        left: 4.2rem;
+        min-width: calc(100% - 4.2rem);
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+
+        &[data-name=""] {
+            display: none;
+        }
+    }
+}
