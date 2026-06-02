@@ -1,0 +1,78 @@
+.qrcodescan {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-flow: column;
+    z-index: 9999;
+
+    .qrcodescan_main {
+        min-width: 45rem;
+        max-width: 100vw;
+        display: flex;
+        flex-flow: column;
+        overflow: hidden;
+        border-radius: 7px;
+        background-color: #E7CBA7;
+        color: #2f190e;
+
+        .qrcodescan_scanner {
+            flex: 1;
+
+            button {
+                background-color: #42392f;
+                color: #F6EACB;
+            }
+        }
+
+        .qrcodescan_result {
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .qrcodescan_options {
+            display: flex;
+            padding: 0.625rem 0;
+            flex-flow: row;
+            gap: 0.5rem;
+            background: #66452E;
+            justify-content: center;
+
+            .qrcodescan_option {
+                background-color: #E4B88A;
+                color: #2f190e;
+                transition-duration: 125ms;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                border: none;
+                outline: none;
+                padding: 0.5rem 1rem;
+                font-weight: bold;
+
+                &:hover {
+                    background-color: #d6cbaf;
+                }
+
+                &:active {
+                    scale: 0.98;
+                }
+            }
+        }
+
+
+        @media (max-width: 48em) {
+            & {
+                height: 100%;
+                border-radius: 0;
+            }
+        }
+    }
+
+}
