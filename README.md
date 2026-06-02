@@ -1,9 +1,9 @@
 English | [繁體中文](README.zh-TW.md)
-<center>
+<div align="center">
 	<img src="./src/routes/favicon.ico" width="128" height="128" alt="Peergrine Logo">
 	<h1>Peergrine</h1>
 	<p><strong>Instant, secure, and ephemeral communication between any two devices</strong></p>
-</center>
+</div>
 
 ---
 
