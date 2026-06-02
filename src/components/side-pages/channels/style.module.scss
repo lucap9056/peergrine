@@ -1,0 +1,59 @@
+.channels {
+    position: relative;
+    width: calc(13rem - 0.5rem);
+    padding: 0.25rem;
+    overflow-y: auto;
+
+    .channel {
+        position: relative;
+        line-height: 2.4rem;
+        padding: 0 0.625rem;
+        background-color: #F6EACB;
+        transition-duration: 125ms;
+        display: flex;
+        flex-flow: row;
+        margin: 0.25rem;
+        border-radius: 4px;
+        font-weight: bold;
+
+        .channel_name {
+            font-size: 1.2rem;
+            flex: 1;
+            text-align: center;
+            overflow: hidden;
+            text-wrap: nowrap;
+            text-overflow: ellipsis;
+            color: #2f190e;
+            cursor: default;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .remove_channel {
+            font-size: 2rem;
+            display: none;
+            align-items: center;
+        }
+
+        &:hover {
+            background-color: #d6cbaf;
+            scale: 1.01;
+
+            .remove_channel {
+                display: flex;
+            }
+        }
+
+        &:active {
+            background-color: #c2b79b;
+            scale: 0.98;
+        }
+    }
+
+
+    @media (max-width: 48em) {
+
+        width: 100%;
+
+    }
+}

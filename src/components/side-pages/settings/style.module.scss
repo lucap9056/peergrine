@@ -1,0 +1,31 @@
+.settings {
+    width: 13rem;
+    overflow-x: hidden;
+    padding-top: 0.4rem;
+
+    .settings_button {
+        position: relative;
+        margin: 0.25rem;
+        width: 80%;
+        background-color: #e6ac83;
+        color: #56321e;
+        border: none;
+        transition: 150ms;
+
+        &:hover {
+            transform: scale(1.02);
+            background-color: #cb9670;
+        }
+
+        &:active {
+            transform: scale(0.95);
+            background-color: #bb8762;
+        }
+    }
+
+    @media (max-width: 48em) {
+
+        width: unset;
+
+    }
+}

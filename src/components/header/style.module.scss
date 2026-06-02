@@ -1,0 +1,66 @@
+.header {
+    display: flex;
+    height: 4rem;
+    background: linear-gradient(80deg, #563D2B 10rem, #654231 100%);
+    box-shadow: 0 0 10px 1px #4B4237;
+    flex-flow: row;
+    justify-content: left;
+    align-items: center;
+    padding: 0 1.25rem;
+    gap: 0.25rem;
+
+
+    .client_name_edit_input {
+        background-color: #F6EACB;
+        border: none;
+        outline: none;
+        height: 2.25rem;
+        width: 15rem;
+        text-align: center;
+        color: #413A31;
+        font-size: 1.4rem;
+        border-radius: 3px;
+    }
+
+    .client_name {
+        font-size: 1.4rem;
+    }
+
+    .client_name_edit {
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        font-size: 1.3rem;
+        margin: 5px;
+    }
+
+    .option {
+        display: none;
+        position: relative;
+        aspect-ratio: 1;
+        border: solid 0.25rem #C4A78E;
+        border-radius: 100%;
+        background-color: #B36969;
+        transition-duration: 125ms;
+        height: 2.6rem;
+        margin: .3rem;
+        width: 2.6rem;
+        overflow: hidden;
+
+        .option_icon {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    @media (max-width: 48em) {
+
+        padding: 0 0.3rem 0 0;
+
+        .option {
+            display: unset;
+        }
+
+    }
+}
