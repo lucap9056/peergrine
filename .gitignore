@@ -111,3 +111,13 @@ dist
 
 # TernJS port file
 .tern-port
+
+docker/
+.vscode/
+.tanstack/
+.output/
+.content-collections/
+.vinxi/
+.nitro/
+src/paraglide/
+routeTree.gen.ts
