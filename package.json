@@ -1,0 +1,83 @@
+{
+  "name": "peergrine",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "bunx --bun vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "format": "biome format",
+    "lint": "biome lint",
+    "check": "biome check"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-tc": "^5.2.10",
+    "@fontsource/poetsen-one": "^5.2.7",
+    "@fontsource/ubuntu": "^5.2.8",
+    "@fortawesome/fontawesome-svg-core": "^7.2.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "@tanstack/ai": "latest",
+    "@tanstack/ai-anthropic": "latest",
+    "@tanstack/ai-client": "latest",
+    "@tanstack/ai-gemini": "latest",
+    "@tanstack/ai-ollama": "latest",
+    "@tanstack/ai-openai": "latest",
+    "@tanstack/ai-react": "latest",
+    "@tanstack/react-devtools": "latest",
+    "@tanstack/react-router": "latest",
+    "@tanstack/react-router-devtools": "latest",
+    "@tanstack/react-router-ssr-query": "latest",
+    "@tanstack/react-start": "latest",
+    "@tanstack/router-plugin": "^1.132.0",
+    "@tanstack/store": "latest",
+    "@types/bun": "^1.3.13",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "generic-pool": "^3.9.0",
+    "github-markdown-css": "^5.9.0",
+    "html5-qrcode": "^2.3.8",
+    "jose": "^6.2.3",
+    "lucide-react": "^0.545.0",
+    "marked": "^15.0.8",
+    "nitro": "^3.0.260429-beta",
+    "peerjs": "^1.5.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "resultant.js": "^2.0.0",
+    "streamdown": "^2.3.0",
+    "tailwind-merge": "^3.0.2",
+    "tailwindcss": "^4.1.18",
+    "tailwindcss-animate": "^1.0.7",
+    "vinxi": "^0.5.11",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.5",
+    "@content-collections/core": "^0.13.1",
+    "@content-collections/vite": "^0.3.0",
+    "@inlang/paraglide-js": "^2.13.1",
+    "@tailwindcss/typography": "^0.5.16",
+    "@tanstack/devtools-vite": "latest",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "jsdom": "^28.1.0",
+    "sass-embedded": "^1.99.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ]
+  }
+}
