@@ -1,0 +1,130 @@
+.chat {
+    background: linear-gradient(80deg, #B68E72 20%, #CAA276 100%);
+    border-radius: 7px;
+    margin: 1rem;
+    display: flex;
+    flex-flow: column;
+    flex: 1;
+
+    .header {
+        display: flex;
+        flex-flow: row;
+        padding: 0.625rem 1.25rem;
+        padding-bottom: 0;
+
+        .target {
+            text-align: left;
+            font-weight: bold;
+            line-height: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .connection_state {
+            margin: 0 0.5rem;
+            font-size: 1.3rem;
+            line-height: 1.5rem;
+
+            &:hover::after {
+                content: attr(data-label);
+                position: absolute;
+                background-color: #9f583d;
+                padding: 0 0.5rem;
+                line-height: 1.5rem;
+                font-size: 1.2rem;
+                border-radius: 3px;
+                margin-top: -1rem;
+            }
+        }
+    }
+
+    .main {
+        margin: 0.5rem;
+        padding: 0.5rem;
+        border-radius: 7px;
+        display: flex;
+        flex-flow: column;
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        background-color: #a97d5d;
+        gap: 0.625rem;
+
+        .messages {
+            flex: 1;
+            display: flex;
+            flex-flow: column;
+            overflow-y: auto;
+
+            &::before {
+                content: "";
+                flex: 1;
+            }
+        }
+
+        .input {
+            background-color: #CDA182;
+            border-radius: 5px;
+            display: flex;
+            flex-flow: row;
+            padding: 0 10px;
+            width: 75vw;
+            margin: 0 auto;
+            max-height: calc(100% - 0.625rem);
+
+            &[data-visible="false"] {
+                display: none;
+            }
+
+            .input_text {
+                flex: 1;
+                margin: 0.625rem 0 0.75rem 2.5rem;
+                font-size: 1rem;
+                min-height: 1.1rem;
+                line-height: 1.2rem;
+                background: transparent;
+                text-align: left;
+                overflow-x: hidden;
+                box-sizing: border-box;
+                outline: none;
+                color: #3c260e;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+
+            .input_file {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1.6rem;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 0.3125rem;
+                border-radius: 5px;
+                transition-duration: 125ms;
+
+                &:hover {
+                    background-color: #00000054;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 48em) {
+
+        max-width: 100%;
+        margin: unset;
+        border-radius: unset;
+
+        &[data-routed="false"] {
+            display: none;
+        }
+
+        .main {
+            .input {
+                width: unset;
+                margin: unset;
+            }
+        }
+
+    }
+}

@@ -1,0 +1,106 @@
+.notification_new_message {
+    display: flex;
+    flex-flow: row;
+    gap: 0.625rem;
+
+    .notification_new_message_icon {
+        padding: 0.5rem;
+        background-color: #6c3a2e;
+        border-radius: 4px;
+        line-height: 1.4rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .notification_new_message_content {
+        display: flex;
+        flex-flow: column;
+    }
+
+    .notification_new_message_sender {
+        line-height: 1.4rem;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .notification_new_message_text {
+        text-align: left;
+        padding: 0 0.5rem;
+        color: #f6eacb;
+    }
+}
+
+.notification_file_request {
+    display: flex;
+    flex-flow: row;
+    gap: 0.625rem;
+
+    .notification_file_request_icon {
+        background-color: #6c3a2e;
+        border-radius: 4px;
+        width: 2.4rem;
+        height: 2.4rem;
+        padding: 0.7rem;
+        margin: auto 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .notification_file_request_content {
+
+        .notification_file_request_sender {
+            font-size: 0.8rem;
+        }
+
+        .notification_file_request_name {
+            font-size: 1rem;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        .notification_file_request_size {
+            font-size: 0.8rem;
+        }
+    }
+
+
+    .file_request {
+        position: relative;
+        background-color: #713e2e;
+        display: flex;
+        flex-flow: column;
+        min-width: 15rem;
+        box-shadow: 0 2px 8px 3px #8b6041;
+        border-radius: 5px;
+        padding: 0.3125rem 0.9375rem;
+
+        .request_file_options {
+            display: flex;
+            flex-flow: row;
+            padding: 0.3125rem;
+            gap: 0.3125rem;
+
+            .request_file_option {
+                background-color: #f6eacb;
+                text-align: center;
+                border-radius: 3px;
+                flex: 1;
+                color: #5b3f2d;
+                font-weight: bold;
+                cursor: default;
+                user-select: none;
+                transition-duration: 125ms;
+
+                &:hover {
+                    background-color: #d0c3a1;
+                }
+
+                &:active {
+                    background-color: #c1b087;
+                }
+            }
+        }
+    }
+}

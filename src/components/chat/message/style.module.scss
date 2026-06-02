@@ -1,0 +1,88 @@
+.message {
+    position: relative;
+    padding: 0.25rem 0.625rem;
+
+    .text {
+        padding: 0.25rem 0.625rem;
+        background-color: #824c37;
+        border-radius: 5px;
+        display: inline-block;
+        word-wrap: break-word;
+        word-break: break-word;
+        text-align: left;
+        line-height: 1.5rem;
+
+        p {
+            margin-bottom: 0;
+        }
+    }
+
+    .file {
+        background-color: #824c37;
+        padding: 0.5rem;
+        border-radius: 8px;
+        display: flex;
+        flex-flow: row;
+        transition-duration: 500ms;
+
+        &:hover {
+            transform: scale(1.02);
+            box-shadow: -2px 3px 4px 1px #694b3e;
+            transition-duration: 125ms;
+        }
+
+
+        &:active {
+            transform: scale(0.98);
+            box-shadow: unset;
+            transition-duration: 125ms;
+        }
+
+        .file_icon {
+            width: 3rem;
+            aspect-ratio: 1;
+            font-size: 3rem;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .file_info {
+            text-align: left;
+            cursor: default;
+            margin-left: 0.25rem;
+
+            .file_name {
+                font-size: 1rem;
+                word-break: break-word;
+            }
+
+            .file_size {
+                font-size: 0.8rem;
+            }
+        }
+    }
+
+    &:hover {
+        background: #62544259;
+    }
+
+    &[data-type="TEXT"] {
+        text-align: left;
+
+        &[data-own="true"] {
+            text-align: right;
+        }
+    }
+
+    &[data-type="FILE"] {
+        display: flex;
+        flex-flow: row;
+        justify-content: flex-start;
+
+        &[data-own="true"] {
+            justify-content: flex-end;
+        }
+    }
+}
