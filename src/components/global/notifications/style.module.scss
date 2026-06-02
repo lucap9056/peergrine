@@ -1,0 +1,82 @@
+.notifications {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-flow: column-reverse;
+    padding: 0.5rem;
+    pointer-events: none;
+    gap: 0.5rem;
+    z-index: 9999;
+
+    .notification {
+        position: relative;
+        display: flex;
+        flex-flow: row;
+        background-color: #925a45;
+        padding: 0.25rem 0.625rem;
+        align-items: center;
+        pointer-events: all;
+        border-radius: 4px;
+        box-shadow: 0 0 3px #5a3324;
+        cursor: default;
+
+        &[data-type="ERROR"] {
+            background-color: #d14a4a;
+        }
+
+        .content {
+            line-height: 1.5rem;
+            font-size: 1.125rem;
+            flex: 1;
+            text-align: left;
+
+            .buttons {
+                display: flex;
+                flex-flow: row;
+                gap: 0.5rem;
+
+                .button {
+                    min-width: 5rem;
+                    background-color: #6f4433;
+                    border-radius: 4px;
+                    align-items: center;
+                    justify-content: center;
+                    display: flex;
+                    color: #e9a575;
+                    font-size: 1rem;
+                    font-weight: bold;
+
+                    transition-duration: 125ms;
+
+                    &:hover {
+                        background-color: #5f392a;
+                        scale: 1.05;
+                    }
+
+                    &:active {
+                        background-color: #4b2a1e;
+                        scale: 0.98;
+                    }
+                }
+            }
+        }
+
+
+        .remove {
+            opacity: 0;
+            width: 1.5rem;
+            height: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition-duration: 125ms;
+        }
+
+        &:hover .remove {
+            opacity: 1;
+            scale: 1.1;
+        }
+    }
+}
