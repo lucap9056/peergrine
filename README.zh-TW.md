@@ -1,6 +1,6 @@
 [English](README.md) | 繁體中文
 <div align="center">
-	<img src="./src/routes/favicon.ico" width="128" height="128" alt="Peergrine Logo">
+	<img src="./public/favicon.ico" width="128" height="128" alt="Peergrine Logo">
 	<h1>Peergrine</h1>
 	<p><strong>在任何裝置間實現即時、安全且臨時的互動</strong></p>
 </div>
