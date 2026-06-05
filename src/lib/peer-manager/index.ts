@@ -41,7 +41,7 @@ type EventDefinitions = {
     detail: { channelId: string; connection: FileDataConnection };
   };
   UserFileDisconnected: { detail: { channelId: string; fileId: string } };
-  UserAdded: { detail: { user: User } };
+  UserAdded: { detail: { user: User, publicKey?: string } };
   ErrorOccurred: { detail: { message: string; error: Error } };
   ConnectionCodeCreated: { detail: { code: ConnectionCode } };
   Disconnected: undefined;
@@ -223,8 +223,9 @@ export default class PeerManager extends EventDispatcher<EventDefinitions> {
 
   public async createConnectionCode(): Promise<void> {
     const token = this.auth.accessToken;
+    const publicKey = this.auth.crypto.PublicKey;
 
-    const result = await createConnectionCode({ data: { token } });
+    const result = await createConnectionCode({ data: { token, publicKey } });
     this.connectionCodeHandler(result);
   }
 
@@ -264,7 +265,8 @@ export default class PeerManager extends EventDispatcher<EventDefinitions> {
     }
 
     const user = new User(res.userId);
-    this.emit("UserAdded", { detail: { user } });
+    const publicKey = res.publicKey;
+    this.emit("UserAdded", { detail: { user, publicKey } });
 
     const connection = this.peer.connect(res.userId, {
       label: CONNECTION_LABEL.MESSAGE,

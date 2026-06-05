@@ -25,10 +25,6 @@ export default class ClientProfile extends EventDispatcher<EventDefinitions> {
     return this.name;
   }
 
-  public get secretKey(): string {
-    return this.auth.crypto.exportSecretKey;
-  }
-
   public updateClientName(name: string): void {
     this.name = name;
     this.emit("ClientNameChanged", { detail: { name } });

@@ -6,6 +6,7 @@ import type { ConnectionCodeDetail } from "#/types/connection";
 
 export async function createConnectionCode(
   token: string,
+  publicKey: string,
 ): Promise<ConnectionCodeDetail> {
   const ttl = 5 * 60;
 
@@ -22,7 +23,7 @@ export async function createConnectionCode(
           const connection_code = generateSecureRandomString();
           const result = await redis.set(
             connection_code,
-            userId,
+            `${userId}:${publicKey}`,
             "EX",
             ttl,
             "NX",
@@ -46,7 +47,7 @@ export async function createConnectionCode(
 export async function fetchUserUsingCode(
   token: string,
   code: string,
-): Promise<{ userId: string }> {
+): Promise<{ userId: string, publicKey: string }> {
   return verify(token)
     .then((result) =>
       result
@@ -55,10 +56,15 @@ export async function fetchUserUsingCode(
     )
     .then(() =>
       withRedis(async (redis) => {
-        const userId = await redis.get(code);
+        const user = await redis.get(code);
 
-        if (userId) {
-          return { userId };
+        if (user) {
+          const n = user.indexOf(":");
+          if (n > 0) {
+            const userId = user.substring(0, n);
+            const publicKey = user.substring(n + 1);
+            return { userId, publicKey };
+          }
         }
         throw new Error("server_connection_code_not_found");
       }),

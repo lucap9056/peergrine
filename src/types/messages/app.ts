@@ -51,6 +51,7 @@ export interface UserInfo {
     id: string
     name: string
     secretKey: string,
+    publicKey: string,
 }
 
 export interface UserInfoMessage extends base {
@@ -58,13 +59,14 @@ export interface UserInfoMessage extends base {
     content: UserInfo,
 }
 
-export const createUserInfoMessage = (id: string, name: string, secretKey: string): UserInfoMessage => ({
+export const createUserInfoMessage = (id: string, name: string, secretKey: string = "", publicKey: string = ""): UserInfoMessage => ({
     id: self.crypto.randomUUID(),
     type: "USER_INFO",
     content: {
         id,
         name,
         secretKey,
+        publicKey
     },
     timestamp: Date.now()
 });

@@ -49,7 +49,10 @@ export default class Client extends EventDispatcher<EventDefinitions> {
 
     const userInfoCache = new Map<string, UserInfo>();
 
-    peerManager.on("UserAdded", (e: PeerManagerEvent<"UserAdded">) => {
+    peerManager.on("UserAdded", async (e: PeerManagerEvent<"UserAdded">) => {
+      var secretKey = (!e.detail.publicKey) ? "" : await authorization.crypto.exportEncrypedSecretKey(e.detail.publicKey);
+      const publicKey = authorization.crypto.PublicKey;
+
       const target = e.detail.user;
 
       const channelId = Channel.generateId(clientProfile.clientId, target.id);
@@ -60,6 +63,7 @@ export default class Client extends EventDispatcher<EventDefinitions> {
         authorization.crypto.importSecretKey(target.id, infoCache.secretKey);
         target.setName(infoCache.name);
         userInfoCache.delete(target.id);
+        secretKey = await authorization.crypto.exportEncrypedSecretKey(infoCache.publicKey);
       }
 
       const channel: Channel = new Channel(clientProfile, target);
@@ -68,7 +72,8 @@ export default class Client extends EventDispatcher<EventDefinitions> {
       const info = createUserInfoMessage(
         clientProfile.clientId,
         clientProfile.clientName,
-        clientProfile.secretKey,
+        secretKey,
+        publicKey
       );
       peerManager.sendMessage(channel, info);
 
@@ -106,7 +111,7 @@ export default class Client extends EventDispatcher<EventDefinitions> {
 
     peerManager.on(
       "MessageReceived",
-      (e: PeerManagerEvent<"MessageReceived">) => {
+      async (e: PeerManagerEvent<"MessageReceived">) => {
         const { message } = e.detail;
         const channel = channelsMap.get(message.channel_id);
 
@@ -135,7 +140,12 @@ export default class Client extends EventDispatcher<EventDefinitions> {
           }
           case "USER_INFO": {
             const info = message.content;
-            authorization.crypto.importSecretKey(message.sender_id, info.content.secretKey);
+
+            if (info.content.secretKey) {
+              const user = info.content;
+              authorization.crypto.importSecretKey(user.id, user.secretKey);
+            }
+
             channel.target.setName(info.content.name);
             this.emit("ChannelStatusChanged", {
               client: this,
@@ -164,7 +174,7 @@ export default class Client extends EventDispatcher<EventDefinitions> {
     clientProfile.on("ClientNameChanged", (e) => {
       const id = clientProfile.clientId;
       const { name } = e.detail;
-      const message = createUserInfoMessage(id, name, clientProfile.secretKey);
+      const message = createUserInfoMessage(id, name);
       channelsMap.forEach((channel) => {
         peerManager.sendMessage(channel, message);
       });

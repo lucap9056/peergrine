@@ -8,8 +8,8 @@ import {
 
 export const createConnectionCode = createServerFn({ method: "POST" })
   .inputValidator((data: { token: string; publicKey: string }) => data)
-  .handler(async ({ data: { token } }) => {
-    return _createConnectionCode(token);
+  .handler(async ({ data: { token, publicKey } }) => {
+    return _createConnectionCode(token, publicKey);
   });
 
 export const fetchUserUsingCode = createServerFn({ method: "POST" })
