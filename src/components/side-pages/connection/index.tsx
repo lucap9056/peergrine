@@ -1,7 +1,6 @@
 import { QrCode } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { match } from "resultant.js/rustify";
 import { useLoader } from "#/components/global/loader";
 import { useNotifications } from "#/components/global/notifications";
 import { useQRCodeScan } from "#/components/global/qrcode-scan";
@@ -161,20 +160,19 @@ const Connection: React.FC = () => {
   };
 
   const handleQRCodeScan = async () => {
-    const result = match(await qrcodeScanner.display("connection"), {
-      Ok: (val) => val,
-      Err: (err) => {
-        notifications.append(
-          new Message({
-            type: Message.Type.ERROR,
-            content: err.message,
-          }),
-        );
-        return null;
-      },
-    });
+    let scannedCode: string;
 
-    if (result === null) return;
+    try {
+      scannedCode = await qrcodeScanner.display("connection");
+    } catch (err) {
+      notifications.append(
+        new Message({
+          type: Message.Type.ERROR,
+          content: (err as Error).message,
+        }),
+      );
+      return;
+    }
 
     const loading = loader.append();
 
@@ -186,7 +184,7 @@ const Connection: React.FC = () => {
     );
 
     try {
-      await peer.connectUsingCode(result);
+      await peer.connectUsingCode(scannedCode);
       sidePages.set(SidePages.PAGE_NAMES.CHANNELS);
     } catch (err) {
       const key = (err as Error).message.replaceAll(".", "_");

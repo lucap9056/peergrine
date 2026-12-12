@@ -30,31 +30,19 @@ export async function createIdentity(
 }
 
 export async function createSessionKey(token: string): Promise<string> {
-  return verify(token)
-    .then((result) =>
-      result
-        .map((p) => p.user_id)
-        .mapErr((_) => new Error("server_authorization_verify_failed"))
-        .unwrap(),
-    )
-    .then((userId) =>
-      withRedis(async (redis) => {
-        const sessionKey = crypto.randomUUID();
-        await redis.set(sessionKey, userId, "EX", 300);
-        return sessionKey;
-      }).then((sessionKey) =>
-        sessionKey
-          .mapErr((_) => new Error("server_authorization_verify_failed"))
-          .unwrap(),
-      ),
-    );
+  const { user_id: userId } = await verify(token);
+  const sessionKey = crypto.randomUUID();
+
+  try {
+    await withRedis((redis) => redis.set(sessionKey, userId, "EX", 300));
+    return sessionKey;
+  } catch (err) {
+    console.error(err);
+    throw new Error("server_authorization_verify_failed");
+  }
 }
 
 export async function renewIdentity(token: string): Promise<string> {
-  return verify(token).then((result) =>
-    result
-      .map((payload) => createIdentity(payload.user_id))
-      .mapErr((_) => new Error("server_authorization_verify_failed"))
-      .unwrap(),
-  );
+  const { user_id: userId } = await verify(token);
+  return createIdentity(userId);
 }

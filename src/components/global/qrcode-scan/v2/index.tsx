@@ -3,7 +3,6 @@ import { BarcodeDetector } from "barcode-detector/ponyfill";
 import { Camera } from "lucide-react";
 import type React from "react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { Err, Ok, type Result } from "resultant.js/rustify";
 import zxingWasmUrl from "zxing-wasm/reader/zxing_reader.wasm?url";
 import * as m from "#/paraglide/messages.js";
 import EventDispatcher from "#/utils/event-dispatcher";
@@ -176,13 +175,15 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
     );
   };
 
-  private requests: Map<string, (result: Result<string, Error>) => void> =
-    new Map();
+  private requests: Map<
+    string,
+    { resolve: (code: string) => void; reject: (err: Error) => void }
+  > = new Map();
   private displayed = false;
 
-  public display(id: string): Promise<Result<string, Error>> {
-    return new Promise((resolve) => {
-      this.requests.set(id, resolve);
+  public display(id: string): Promise<string> {
+    return new Promise((resolve, reject) => {
+      this.requests.set(id, { resolve, reject });
       if (!this.displayed) {
         this.displayed = true;
         this.emit("StateChanged", { detail: { id } });
@@ -191,9 +192,9 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
   }
 
   public scanned(id: string, result: string): void {
-    const callback = this.requests.get(id);
+    const request = this.requests.get(id);
 
-    if (callback) {
+    if (request) {
       this.requests.delete(id);
 
       if (this.requests.size) {
@@ -207,14 +208,14 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
         this.displayed = false;
       }
 
-      callback(Ok(result));
+      request.resolve(result);
     }
   }
 
   public abort(id: string, err: Error): void {
-    const callback = this.requests.get(id);
+    const request = this.requests.get(id);
 
-    if (callback) {
+    if (request) {
       this.requests.delete(id);
 
       if (this.requests.size) {
@@ -228,7 +229,7 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
         this.displayed = false;
       }
 
-      callback(Err(err));
+      request.reject(err);
     }
   }
 }

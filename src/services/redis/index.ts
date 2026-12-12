@@ -1,6 +1,5 @@
 import { createPool, type Pool } from "generic-pool";
 import Redis from "ioredis";
-import { Err, Ok, type Result } from "resultant.js/rustify";
 import VirtualRedis from "#/services/redis/virtual-redis";
 
 const redisPath = process.env.REDIS_URL || "";
@@ -55,20 +54,14 @@ export async function releaseRedisClient(client: Redis) {
 
 export async function withRedis<T>(
   callback: (client: Redis) => Promise<T> | T,
-): Promise<Result<T, Error>> {
-  let client: Redis | null = null;
+): Promise<T> {
+  const client = await getRedisClient();
 
   try {
-    client = await getRedisClient();
-    const result = await callback(client);
-    return Ok(result);
-  } catch (err) {
-    return Err(err as Error);
+    return await callback(client);
   } finally {
     try {
-      if (client) {
-        await releaseRedisClient(client);
-      }
+      await releaseRedisClient(client);
     } catch (err) {
       console.error(err);
     }

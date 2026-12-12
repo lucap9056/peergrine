@@ -1,6 +1,5 @@
 import type { JWTPayload } from "jose";
 import { jwtVerify, SignJWT } from "jose";
-import { Err, Ok, type Result } from "resultant.js/rustify";
 
 export type TokenPayload = JWTPayload & {
   user_id: string;
@@ -20,13 +19,11 @@ export function sign(
     .sign(SECRET_KEY);
 }
 
-export async function verify(
-  token: string,
-): Promise<Result<TokenPayload, Error>> {
+export async function verify(token: string): Promise<TokenPayload> {
   try {
     const { payload } = await jwtVerify<TokenPayload>(token, SECRET_KEY);
-    return Ok(payload);
-  } catch (err) {
-    return Err(err as Error);
+    return payload;
+  } catch {
+    throw new Error("server_authorization_verify_failed");
   }
 }
