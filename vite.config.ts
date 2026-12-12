@@ -13,6 +13,17 @@ const config = defineConfig({
   base: basePath,
   resolve: { tsconfigPaths: true },
   plugins: [
+    {
+      name: "bypass-nitro-for-wasm",
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (/\.wasm(\?|$)/.test(req.url ?? "")) {
+            req.headers["sec-fetch-dest"] = "image";
+          }
+          next();
+        });
+      },
+    },
     devtools(),
     paraglideVitePlugin({
       project: "./project.inlang",
