@@ -31,9 +31,7 @@ declare class QRCode {
 }
 
 const generateUrl = (c: string) =>
-  `${location.protocol}//${location.host}${
-    location.port ? `:${location.port}` : ""
-  }${location.pathname}?code=${c}`;
+  `${location.origin}${location.pathname}?code=${c}`;
 
 const generateQrCode = (canvas: HTMLDivElement | null, text: string) => {
   if (canvas) {
