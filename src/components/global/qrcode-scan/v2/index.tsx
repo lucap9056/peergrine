@@ -1,7 +1,8 @@
 import { prepareZXingModule, Scanner } from "@yudiel/react-qr-scanner";
 import { BarcodeDetector } from "barcode-detector/ponyfill";
+import { Camera } from "lucide-react";
 import type React from "react";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Err, Ok, type Result } from "resultant.js/rustify";
 import zxingWasmUrl from "zxing-wasm/reader/zxing_reader.wasm?url";
 import * as m from "#/paraglide/messages.js";
@@ -49,13 +50,16 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
 
   public static readonly Component: React.FC = () => {
     const qrCodeScan = useQRCodeScan();
+    const fileInputRef = useRef<HTMLInputElement>(null);
     const [currentId, setCurrentId] = useState<string>();
+    const [isCameraOpen, setCameraOpen] = useState(false);
     const [scanResult, setScanResult] = useState<string>();
     const [errorMessage, setErrorMessage] = useState<string>();
 
     useEffect(() => {
       const stateChangedHandler = (e: QRCodeScanEvent<"StateChanged">) => {
         setCurrentId(e.detail.id);
+        setCameraOpen(false);
         setScanResult(undefined);
         setErrorMessage(undefined);
       };
@@ -71,7 +75,7 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
       return null;
     }
 
-    const handleDecoded = (decodedText = "") => {
+    const handleDecoded = (decodedText: string) => {
       try {
         const code = new URL(decodedText).searchParams.get("code");
         if (!code) throw new Error();
@@ -80,7 +84,7 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
         setErrorMessage(undefined);
       } catch {
         setScanResult(undefined);
-        setErrorMessage(m.qrcode_scan_error_not_found());
+        setErrorMessage(m.qrcode_scan_error_invalid());
       }
     };
 
@@ -92,7 +96,13 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
       try {
         const detector = new BarcodeDetector({ formats: ["qr_code"] });
         const [barcode] = await detector.detect(file);
-        handleDecoded(barcode?.rawValue);
+
+        if (barcode) {
+          handleDecoded(barcode.rawValue);
+        } else {
+          setScanResult(undefined);
+          setErrorMessage(m.qrcode_scan_error_not_found());
+        }
       } catch (err) {
         setErrorMessage((err as Error).message);
       }
@@ -110,34 +120,48 @@ export default class QRCodeScan extends EventDispatcher<EventDefinitions> {
       <div className={styles.qrcodescan}>
         <div className={styles.qrcodescan_main}>
           <div className={styles.qrcodescan_scanner}>
-            <Scanner
-              constraints={CAMERA_CONSTRAINTS}
-              formats={["qr_code"]}
-              paused={scanResult !== undefined}
-              sound={false}
-              onScan={([barcode]) => handleDecoded(barcode.rawValue)}
-              onError={(err) => setErrorMessage(err.message)}
-            />
+            {isCameraOpen ? (
+              <Scanner
+                constraints={CAMERA_CONSTRAINTS}
+                formats={["qr_code"]}
+                paused={scanResult !== undefined}
+                sound={false}
+                onScan={([barcode]) => handleDecoded(barcode.rawValue)}
+                onError={(err) => setErrorMessage(err.message)}
+              />
+            ) : (
+              <button
+                className={styles.qrcodescan_open_camera}
+                onClick={() => setCameraOpen(true)}
+              >
+                <Camera size={48} />
+                <span>{m.qrcode_scan_open_camera()}</span>
+              </button>
+            )}
+            {scanResult && (
+              <div className={styles.qrcodescan_result}>{scanResult}</div>
+            )}
           </div>
           {errorMessage && (
             <div className={styles.qrcodescan_error}>{errorMessage}</div>
-          )}
-          {scanResult && (
-            <div className={styles.qrcodescan_result}>{scanResult}</div>
           )}
           <div className={styles.qrcodescan_options}>
             <button className={styles.qrcodescan_option} onClick={handleCancel}>
               {m.qrcode_scan_cancel()}
             </button>
-            <label className={styles.qrcodescan_option}>
+            <button
+              className={styles.qrcodescan_option}
+              onClick={() => fileInputRef.current?.click()}
+            >
               {m.qrcode_scan_upload()}
-              <input
-                type="file"
-                accept="image/*"
-                hidden
-                onChange={handleFileChange}
-              />
-            </label>
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={handleFileChange}
+            />
             {scanResult && (
               <button
                 className={styles.qrcodescan_option}
