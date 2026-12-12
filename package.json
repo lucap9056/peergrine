@@ -42,7 +42,6 @@
     "clsx": "^2.1.1",
     "generic-pool": "^3.9.0",
     "github-markdown-css": "^5.9.0",
-    "html5-qrcode": "^2.3.8",
     "jose": "^6.2.3",
     "lucide-react": "^0.545.0",
     "marked": "^15.0.8",
