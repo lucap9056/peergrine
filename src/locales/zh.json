@@ -28,6 +28,7 @@
     "qrcode_scan_error_cancel": "掃描已取消",
     "qrcode_scan_cancel": "取消",
     "qrcode_scan_confirm": "確認",
+    "qrcode_scan_upload": "上傳圖片",
     "settings_storage_message": "訊息儲存位置",
     "settings_storage_file": "檔案儲存位置",
     "settings_indexeddb": "IndexedDB設定",

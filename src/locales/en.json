@@ -28,6 +28,7 @@
     "qrcode_scan_error_cancel": "Scan cancelled",
     "qrcode_scan_cancel": "Cancel",
     "qrcode_scan_confirm": "Confirm",
+    "qrcode_scan_upload": "Upload Image",
     "settings_incognito_notification": "incognito mode",
     "settings_storage_message": "Message storage location",
     "settings_storage_file": "File storage location",
