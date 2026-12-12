@@ -279,7 +279,10 @@ class DBChatStorage {
     });
   }
 
-  public downloadFileFromStorage(fileCryptor: FileCryptor, fileInfo: FileInfo): Promise<void> {
+  public downloadFileFromStorage(
+    fileCryptor: FileCryptor,
+    fileInfo: FileInfo,
+  ): Promise<void> {
     const { db } = this;
     const { id, name } = fileInfo;
 
@@ -336,20 +339,23 @@ class DBChatStorage {
 
       const decryptedStream = stream.pipeThrough(decryptTransform);
 
-      new Response(decryptedStream).blob().then((fileBlob) => {
-        const url = URL.createObjectURL(fileBlob);
+      new Response(decryptedStream)
+        .blob()
+        .then((fileBlob) => {
+          const url = URL.createObjectURL(fileBlob);
 
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = name;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
 
-        URL.revokeObjectURL(url);
-        resolve();
-      }).catch(reject);
+          URL.revokeObjectURL(url);
+          resolve();
+        })
+        .catch(reject);
     });
   }
 

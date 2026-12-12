@@ -1,9 +1,15 @@
 export default class VirtualRedis {
-  private storage = new Map<string, { value: string; expiresAt: number | null }>();
+  private storage = new Map<
+    string,
+    { value: string; expiresAt: number | null }
+  >();
   private cleanupInterval: NodeJS.Timeout;
 
   constructor() {
-    this.cleanupInterval = setInterval(() => this.backgroundCleanup(), 10000).unref();
+    this.cleanupInterval = setInterval(
+      () => this.backgroundCleanup(),
+      10000,
+    ).unref();
   }
 
   private isExpired(expiresAt: number | null): boolean {
@@ -35,7 +41,7 @@ export default class VirtualRedis {
     value: string,
     mode?: "EX" | "PX",
     duration?: number | string,
-    flag?: "NX" | "XX"
+    flag?: "NX" | "XX",
   ): Promise<"OK" | null> {
     const existedValue = this.storage.get(key);
     const exists = existedValue && !this.isExpired(existedValue.expiresAt);

@@ -1,7 +1,11 @@
 import type { FileCryptor } from "#/lib/crypto";
 import type PeerManager from "#/lib/peer-manager";
 import type { Channel, FileDataConnection } from "#/lib/peer-manager";
-import { createFileChunk, type FileInfo, isFileChunk } from "#/types/messages/file";
+import {
+  createFileChunk,
+  type FileInfo,
+  isFileChunk,
+} from "#/types/messages/file";
 import EventDispatcher from "#/utils/event-dispatcher";
 import FileManager from "./manager";
 
@@ -17,7 +21,11 @@ export interface TransferProgress {
   maximum: number;
 }
 
-function createTransferProgress(fileId: string, current: number, maximum: number): TransferProgress {
+function createTransferProgress(
+  fileId: string,
+  current: number,
+  maximum: number,
+): TransferProgress {
   return { fileId, current, maximum };
 }
 
@@ -34,8 +42,14 @@ function isTransferProgress(obj: unknown): obj is TransferProgress {
 }
 
 type EventDefinitions = {
-  TransferRequestSended: { fileTransfer: FileTransfer; detail: { request: FileRequest } };
-  TransferRequestReceived: { fileTransfer: FileTransfer; detail: { request: FileRequest } };
+  TransferRequestSended: {
+    fileTransfer: FileTransfer;
+    detail: { request: FileRequest };
+  };
+  TransferRequestReceived: {
+    fileTransfer: FileTransfer;
+    detail: { request: FileRequest };
+  };
   TransferProgressed: {
     fileTransfer: FileTransfer;
     detail: { progress: TransferProgress; owner: boolean };
@@ -43,10 +57,14 @@ type EventDefinitions = {
   TransferStarted: { fileTransfer: FileTransfer; detail: { fileId: string } };
   TransferCompleted: { fileTransfer: FileTransfer; detail: { fileId: string } };
   TransferDenied: { fileTransfer: FileTransfer; detail: { fileId: string } };
-  TransferCancelled: { fileTransfer: FileTransfer; detail: { fileId: string; index: number } };
+  TransferCancelled: {
+    fileTransfer: FileTransfer;
+    detail: { fileId: string; index: number };
+  };
 };
 
-export type FileTransferEvent<T extends keyof EventDefinitions> = EventDefinitions[T];
+export type FileTransferEvent<T extends keyof EventDefinitions> =
+  EventDefinitions[T];
 
 export default class FileTransfer extends EventDispatcher<EventDefinitions> {
   private readonly peer: PeerManager;
@@ -78,7 +96,10 @@ export default class FileTransfer extends EventDispatcher<EventDefinitions> {
 
     const fileInfo = fileDetail.info;
 
-    const connection = peer.createFileConnection(channel.target, { fileId, index });
+    const connection = peer.createFileConnection(channel.target, {
+      fileId,
+      index,
+    });
     const owner = false;
     let current = 0;
     let maximum = -1;
@@ -96,7 +117,10 @@ export default class FileTransfer extends EventDispatcher<EventDefinitions> {
       if (!isFileChunk(chunk) || chunk.file_id !== fileId) return;
 
       if (chunk.index === -1) {
-        this.emit("TransferStarted", { fileTransfer: this, detail: { fileId } });
+        this.emit("TransferStarted", {
+          fileTransfer: this,
+          detail: { fileId },
+        });
         return;
       }
 
@@ -105,7 +129,10 @@ export default class FileTransfer extends EventDispatcher<EventDefinitions> {
 
       const progress = createTransferProgress(fileId, current, maximum);
 
-      this.emit("TransferProgressed", { fileTransfer: this, detail: { progress, owner } });
+      this.emit("TransferProgressed", {
+        fileTransfer: this,
+        detail: { progress, owner },
+      });
 
       connection.send(progress);
 
@@ -114,14 +141,20 @@ export default class FileTransfer extends EventDispatcher<EventDefinitions> {
 
     connection.addListener("close", () => {
       if (current + 1 === maximum) {
-        this.emit("TransferCompleted", { fileTransfer: this, detail: { fileId } });
+        this.emit("TransferCompleted", {
+          fileTransfer: this,
+          detail: { fileId },
+        });
       } else {
-        this.emit("TransferCancelled", { fileTransfer: this, detail: { fileId, index: current } });
+        this.emit("TransferCancelled", {
+          fileTransfer: this,
+          detail: { fileId, index: current },
+        });
       }
       sendedRequests.delete(fileId);
     });
 
-    connection.addListener("error", () => { });
+    connection.addListener("error", () => {});
   }
 
   public handleRequest(channel: Channel, connection: FileDataConnection): void {
@@ -136,7 +169,10 @@ export default class FileTransfer extends EventDispatcher<EventDefinitions> {
       const request: FileRequest = { channel, connection, fileInfo };
 
       this.receivedRequests.set(fileId, request);
-      this.emit("TransferRequestReceived", { fileTransfer: this, detail: { request } });
+      this.emit("TransferRequestReceived", {
+        fileTransfer: this,
+        detail: { request },
+      });
     }
   }
 
@@ -189,7 +225,10 @@ export default class FileTransfer extends EventDispatcher<EventDefinitions> {
         return;
       }
 
-      this.emit("TransferProgressed", { fileTransfer: this, detail: { progress, owner: true } });
+      this.emit("TransferProgressed", {
+        fileTransfer: this,
+        detail: { progress, owner: true },
+      });
     });
 
     const file = fileDetail.file;
@@ -199,9 +238,15 @@ export default class FileTransfer extends EventDispatcher<EventDefinitions> {
 
     connection.addListener("close", () => {
       if (index === total) {
-        this.emit("TransferCompleted", { fileTransfer: this, detail: { fileId } });
+        this.emit("TransferCompleted", {
+          fileTransfer: this,
+          detail: { fileId },
+        });
       } else {
-        this.emit("TransferCancelled", { fileTransfer: this, detail: { fileId, index } });
+        this.emit("TransferCancelled", {
+          fileTransfer: this,
+          detail: { fileId, index },
+        });
       }
       this.transferringRequests.delete(fileId);
     });
@@ -225,7 +270,9 @@ export default class FileTransfer extends EventDispatcher<EventDefinitions> {
   }
 }
 
-function waitForBufferedAmountLow({ dataChannel }: FileDataConnection): Promise<void> {
+function waitForBufferedAmountLow({
+  dataChannel,
+}: FileDataConnection): Promise<void> {
   return new Promise((resolve, reject) => {
     if (dataChannel.bufferedAmount <= dataChannel.bufferedAmountLowThreshold) {
       resolve();
@@ -233,24 +280,37 @@ function waitForBufferedAmountLow({ dataChannel }: FileDataConnection): Promise<
     }
 
     const bufferedAmountLowHandler = () => {
-      dataChannel.removeEventListener("bufferedamountlow", bufferedAmountLowHandler);
+      dataChannel.removeEventListener(
+        "bufferedamountlow",
+        bufferedAmountLowHandler,
+      );
       dataChannel.removeEventListener("close", closeHandler);
       dataChannel.removeEventListener("error", errorHandler);
       resolve();
     };
 
     const closeHandler = () => {
-      dataChannel.removeEventListener("bufferedamountlow", bufferedAmountLowHandler);
+      dataChannel.removeEventListener(
+        "bufferedamountlow",
+        bufferedAmountLowHandler,
+      );
       dataChannel.removeEventListener("close", closeHandler);
       dataChannel.removeEventListener("error", errorHandler);
       reject(new Error("DataChannel closed during bufferedAmountLow wait."));
     };
 
     const errorHandler = (event: Event) => {
-      dataChannel.removeEventListener("bufferedamountlow", bufferedAmountLowHandler);
+      dataChannel.removeEventListener(
+        "bufferedamountlow",
+        bufferedAmountLowHandler,
+      );
       dataChannel.removeEventListener("close", closeHandler);
       dataChannel.removeEventListener("error", errorHandler);
-      reject(new Error(`DataChannel error during bufferedAmountLow wait: ${event.type}`));
+      reject(
+        new Error(
+          `DataChannel error during bufferedAmountLow wait: ${event.type}`,
+        ),
+      );
     };
 
     dataChannel.addEventListener("bufferedamountlow", bufferedAmountLowHandler);

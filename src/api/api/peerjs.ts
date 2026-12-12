@@ -31,12 +31,12 @@ export default defineWebSocketHandler({
   message(peer, message) {
     const text = message.text();
     const parsed = JSON.parse(text);
-    
+
     // Inject src ID if missing (PeerJS protocol compatibility)
     if (parsed.type && ["OFFER", "ANSWER", "CANDIDATE"].includes(parsed.type)) {
-        if (!parsed.src) {
-            parsed.src = getUserID(peer).unwrapOr("");
-        }
+      if (!parsed.src) {
+        parsed.src = getUserID(peer).unwrapOr("");
+      }
     }
 
     match(requestDecode(JSON.stringify(parsed)), {

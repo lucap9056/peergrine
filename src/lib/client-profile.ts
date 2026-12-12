@@ -5,7 +5,8 @@ type EventDefinitions = {
   ClientNameChanged: { detail: { name: string } };
 };
 
-export type ClientProfileEvent<T extends keyof EventDefinitions> = EventDefinitions[T];
+export type ClientProfileEvent<T extends keyof EventDefinitions> =
+  EventDefinitions[T];
 
 export default class ClientProfile extends EventDispatcher<EventDefinitions> {
   private auth: Authorization;

@@ -2,7 +2,10 @@
  * Foundational Event Dispatcher for event-driven communication.
  */
 class EventDispatcher<EventDefinitions extends Record<string, any>> {
-  private events = new Map<keyof EventDefinitions, Set<(payload: any) => void>>();
+  private events = new Map<
+    keyof EventDefinitions,
+    Set<(payload: any) => void>
+  >();
 
   public on<EventName extends keyof EventDefinitions>(
     event: EventName,

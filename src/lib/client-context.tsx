@@ -12,9 +12,11 @@ export const useClient = (): Client => {
   return context;
 };
 
-export const ClientProvider: React.FC<{ client: Client; children: React.ReactNode }> = ({
-  client,
-  children,
-}) => {
-  return <ClientContext.Provider value={client}>{children}</ClientContext.Provider>;
+export const ClientProvider: React.FC<{
+  client: Client;
+  children: React.ReactNode;
+}> = ({ client, children }) => {
+  return (
+    <ClientContext.Provider value={client}>{children}</ClientContext.Provider>
+  );
 };

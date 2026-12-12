@@ -64,7 +64,7 @@ const EventNotifications = () => {
     const channelAppendedHandler = (e: ClientEvent<"ChannelAppended">) => {
       const { name } = e.detail.channel.target;
 
-      const content = m.notification_new_channel({name});
+      const content = m.notification_new_channel({ name });
 
       notifications.append(new Message({ type: Message.Type.NORMAL, content }));
     };

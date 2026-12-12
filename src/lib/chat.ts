@@ -1,4 +1,8 @@
-import { type ChatMessage, createFileMessage, createTextMessage } from "#/types/messages/app";
+import {
+  type ChatMessage,
+  createFileMessage,
+  createTextMessage,
+} from "#/types/messages/app";
 import EventDispatcher from "#/utils/event-dispatcher";
 import type Client from "./client";
 import type { Channel, ClientEvent } from "./client";
@@ -22,7 +26,7 @@ type EventDefinitions = {
   ChannelChanged: { detail: { channel: Channel } };
   MessagesUpdated: { detail: { messages: ChatMessage[] } };
   MessageAppended: { detail: { message: ChatMessage } };
-  ErrorOccurred: { detail: { message: string, error: Error } };
+  ErrorOccurred: { detail: { message: string; error: Error } };
 };
 
 export type ChatEvent<T extends keyof EventDefinitions> = EventDefinitions[T];
@@ -50,7 +54,9 @@ export default class Chat extends EventDispatcher<EventDefinitions> {
     this.fileManager = fileManager;
 
     client.on("FocusChannelChanged", (e) => this.handleFocusChannelChanged(e));
-    client.on("ChannelStatusChanged", (e) => this.handleChannelStatusChanged(e));
+    client.on("ChannelStatusChanged", (e) =>
+      this.handleChannelStatusChanged(e),
+    );
     client.on("MessageAppended", (e) => this.handleMessageAppended(e));
 
     IndexedChatStorage.New(client.profile.clientId)
@@ -110,7 +116,7 @@ export default class Chat extends EventDispatcher<EventDefinitions> {
     if (focusedChannel) {
       const [toSelf, toTarget] = await Promise.all([
         cryptoClient.encryptText(client.profile.clientId, content),
-        cryptoClient.encryptText(focusedChannel.target.id, content)
+        cryptoClient.encryptText(focusedChannel.target.id, content),
       ]);
 
       const textMessage = createTextMessage(toTarget);
@@ -131,7 +137,7 @@ export default class Chat extends EventDispatcher<EventDefinitions> {
 
       const [toSelf, toTarget] = await Promise.all([
         cryptoClient.encryptText(client.profile.clientId, file.name),
-        cryptoClient.encryptText(focusedChannel.target.id, file.name)
+        cryptoClient.encryptText(focusedChannel.target.id, file.name),
       ]);
 
       const fileInfo = fileManager.appendFile(focusedChannel, file);
@@ -181,7 +187,9 @@ export default class Chat extends EventDispatcher<EventDefinitions> {
       if (storages.length > 0) {
         const storage = storages[0];
         this.storage = storage;
-        this.emit("ChatStorageChanged", { detail: { storageName: storage.NAME } });
+        this.emit("ChatStorageChanged", {
+          detail: { storageName: storage.NAME },
+        });
       }
     }
 

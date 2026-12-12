@@ -41,7 +41,7 @@ type EventDefinitions = {
     detail: { channelId: string; connection: FileDataConnection };
   };
   UserFileDisconnected: { detail: { channelId: string; fileId: string } };
-  UserAdded: { detail: { user: User, publicKey?: string } };
+  UserAdded: { detail: { user: User; publicKey?: string } };
   ErrorOccurred: { detail: { message: string; error: Error } };
   ConnectionCodeCreated: { detail: { code: ConnectionCode } };
   Disconnected: undefined;

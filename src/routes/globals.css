@@ -1,8 +1,8 @@
 :root {
-  --font-noto-sans-tc: 'Noto Sans TC', sans-serif;
-  --font-poetsen-one: 'Poetsen One', sans-serif;
-  --font-ubuntu: 'Ubuntu', sans-serif;
-  --background-color: #F6EACB;
+  --font-noto-sans-tc: "Noto Sans TC", sans-serif;
+  --font-poetsen-one: "Poetsen One", sans-serif;
+  --font-ubuntu: "Ubuntu", sans-serif;
+  --background-color: #f6eacb;
 
   color-scheme: light dark;
 
@@ -39,7 +39,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
 
-  font-family: var(--font-noto-sans-tc), var(--font-ubuntu), Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family:
+    var(--font-noto-sans-tc), var(--font-ubuntu), Inter, system-ui, Avenir,
+    Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 

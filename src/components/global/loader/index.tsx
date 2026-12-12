@@ -19,9 +19,13 @@ export class Loading {
 
 const LoaderContext = createContext<Loader | null>(null);
 
-const LoaderProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const LoaderProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const [loader] = useState(() => new Loader());
-  return <LoaderContext.Provider value={loader}>{children}</LoaderContext.Provider>;
+  return (
+    <LoaderContext.Provider value={loader}>{children}</LoaderContext.Provider>
+  );
 };
 
 const useLoader = (): Loader => {

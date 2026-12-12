@@ -47,7 +47,7 @@ export async function createConnectionCode(
 export async function fetchUserUsingCode(
   token: string,
   code: string,
-): Promise<{ userId: string, publicKey: string }> {
+): Promise<{ userId: string; publicKey: string }> {
   return verify(token)
     .then((result) =>
       result
@@ -113,7 +113,6 @@ export async function removeConnectionCode(
         .unwrap(),
     );
 }
-
 
 function generateSecureRandomString(): string {
   const chars =

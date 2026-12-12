@@ -83,7 +83,10 @@ class MemoryChatStorage {
     return 0;
   }
 
-  public downloadFileFromStorage(fileCryptor: FileCryptor, info: FileInfo): Promise<void> {
+  public downloadFileFromStorage(
+    fileCryptor: FileCryptor,
+    info: FileInfo,
+  ): Promise<void> {
     const { id, name } = info;
     const file = this.files[id];
 
@@ -117,20 +120,23 @@ class MemoryChatStorage {
 
       const decryptedStream = stream.pipeThrough(decryptTransform);
 
-      new Response(decryptedStream).blob().then((fileBlob) => {
-        const url = URL.createObjectURL(fileBlob);
+      new Response(decryptedStream)
+        .blob()
+        .then((fileBlob) => {
+          const url = URL.createObjectURL(fileBlob);
 
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = name;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
 
-        URL.revokeObjectURL(url);
-        resolve();
-      }).catch(reject);
+          URL.revokeObjectURL(url);
+          resolve();
+        })
+        .catch(reject);
     });
   }
 

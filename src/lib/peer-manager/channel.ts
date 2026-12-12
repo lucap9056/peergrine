@@ -5,7 +5,10 @@ export default class Channel {
   public id: string;
   public target: User;
 
-  public static readonly generateId = (clientId: string, targetId: string): string => {
+  public static readonly generateId = (
+    clientId: string,
+    targetId: string,
+  ): string => {
     return [clientId, targetId].sort().join("-");
   };
 

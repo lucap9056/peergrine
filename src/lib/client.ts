@@ -45,12 +45,19 @@ export default class Client extends EventDispatcher<EventDefinitions> {
     const channelsMap = new Map<string, Channel>();
     const clientProfile = new ClientProfile(authorization);
     const peerManager = new PeerManager(clientProfile, authorization);
-    const fileTransfer = new FileTransfer(peerManager, authorization.crypto.newFileCryptor());
+    const fileTransfer = new FileTransfer(
+      peerManager,
+      authorization.crypto.newFileCryptor(),
+    );
 
     const userInfoCache = new Map<string, UserInfo>();
 
     peerManager.on("UserAdded", async (e: PeerManagerEvent<"UserAdded">) => {
-      var secretKey = (!e.detail.publicKey) ? "" : await authorization.crypto.exportEncrypedSecretKey(e.detail.publicKey);
+      var secretKey = !e.detail.publicKey
+        ? ""
+        : await authorization.crypto.exportEncrypedSecretKey(
+            e.detail.publicKey,
+          );
       const publicKey = authorization.crypto.PublicKey;
 
       const target = e.detail.user;
@@ -63,7 +70,9 @@ export default class Client extends EventDispatcher<EventDefinitions> {
         authorization.crypto.importSecretKey(target.id, infoCache.secretKey);
         target.setName(infoCache.name);
         userInfoCache.delete(target.id);
-        secretKey = await authorization.crypto.exportEncrypedSecretKey(infoCache.publicKey);
+        secretKey = await authorization.crypto.exportEncrypedSecretKey(
+          infoCache.publicKey,
+        );
       }
 
       const channel: Channel = new Channel(clientProfile, target);
@@ -73,7 +82,7 @@ export default class Client extends EventDispatcher<EventDefinitions> {
         clientProfile.clientId,
         clientProfile.clientName,
         secretKey,
-        publicKey
+        publicKey,
       );
       peerManager.sendMessage(channel, info);
 

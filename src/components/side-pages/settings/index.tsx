@@ -12,9 +12,11 @@ import styles from "./style.module.scss";
 const Settings: React.FC = () => {
   const chat = useChat();
   const fileManager = chat.fileManager;
-  const [chatStorageNames, setChatStorageNames] = useState(chat.chatStorageNames);
+  const [chatStorageNames, setChatStorageNames] = useState(
+    chat.chatStorageNames,
+  );
   const [fileStorageNames, setFileStorageNames] = useState(
-    fileManager.fileStorageNames
+    fileManager.fileStorageNames,
   );
 
   const [chatStorage, setChatStorage] = useState(chat.chatStorageName);
@@ -26,7 +28,9 @@ const Settings: React.FC = () => {
       setChatStorage(storageName);
     };
 
-    const chatStorageAppendedHandler = (e: ChatEvent<"ChatStorageAppended">) => {
+    const chatStorageAppendedHandler = (
+      e: ChatEvent<"ChatStorageAppended">,
+    ) => {
       const { storageName } = e.detail;
       setChatStorageNames((names) => [...names, storageName]);
     };
@@ -35,13 +39,15 @@ const Settings: React.FC = () => {
       setChatStorageNames(chat.chatStorageNames);
     };
 
-    const fileStorageChangedHandler = (e: FileManagerEvent<"FileStorageChanged">) => {
+    const fileStorageChangedHandler = (
+      e: FileManagerEvent<"FileStorageChanged">,
+    ) => {
       const { fileStorageName } = e.detail;
       setFileStorage(fileStorageName);
     };
 
     const fileStorageAppendedHandler = (
-      e: FileManagerEvent<"FileStorageAppended">
+      e: FileManagerEvent<"FileStorageAppended">,
     ) => {
       const { fileStorageName } = e.detail;
       setFileStorageNames((names) => [...names, fileStorageName]);
@@ -100,7 +106,9 @@ const Settings: React.FC = () => {
   return (
     <div className={styles.settings}>
       <div className={styles.settings_option}>
-        <div className={styles.settings_label}>{m.settings_storage_message()}</div>
+        <div className={styles.settings_label}>
+          {m.settings_storage_message()}
+        </div>
         <Select
           key="message"
           options={chatStorageNames}

@@ -13,7 +13,10 @@ export interface FileStorage {
   NAME: string;
   appendFileChunk: (chunk: FileChunk) => Promise<void>;
   getFileChunkCount: (fileId: string) => Promise<number>;
-  downloadFileFromStorage: (fileCryptor: FileCryptor, info: FileInfo) => Promise<void>;
+  downloadFileFromStorage: (
+    fileCryptor: FileCryptor,
+    info: FileInfo,
+  ) => Promise<void>;
   clearFile: (fileId: string) => Promise<void>;
 }
 
@@ -101,7 +104,10 @@ export default class FileManager extends EventDispatcher<EventDefinitions> {
     return FileManager.FileExistenceState.NotFound;
   }
 
-  public async downloadFile(fileCryptor: FileCryptor, fileId: string): Promise<void> {
+  public async downloadFile(
+    fileCryptor: FileCryptor,
+    fileId: string,
+  ): Promise<void> {
     const { storage, files } = this;
 
     const file = files.get(fileId);

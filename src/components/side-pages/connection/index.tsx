@@ -138,11 +138,12 @@ const Connection: React.FC = () => {
       sidePages.set(SidePages.PAGE_NAMES.CHANNELS);
     } catch (err) {
       const key = (err as Error).message.replaceAll(".", "_");
-      
+
       notifications.append(
         new Message({
           type: Message.Type.ERROR,
-          content: typeof (m as any)[key] === "function" ? (m as any)[key]() : key,
+          content:
+            typeof (m as any)[key] === "function" ? (m as any)[key]() : key,
         }),
       );
     } finally {
@@ -192,7 +193,8 @@ const Connection: React.FC = () => {
       notifications.append(
         new Message({
           type: Message.Type.ERROR,
-          content: typeof (m as any)[key] === "function" ? (m as any)[key]() : key,
+          content:
+            typeof (m as any)[key] === "function" ? (m as any)[key]() : key,
         }),
       );
     } finally {
@@ -210,7 +212,8 @@ const Connection: React.FC = () => {
       notifications.append(
         new Message({
           type: Message.Type.ERROR,
-          content: typeof (m as any)[key] === "function" ? (m as any)[key]() : key,
+          content:
+            typeof (m as any)[key] === "function" ? (m as any)[key]() : key,
         }),
       );
     } finally {
@@ -227,7 +230,8 @@ const Connection: React.FC = () => {
       notifications.append(
         new Message({
           type: Message.Type.ERROR,
-          content: typeof (m as any)[key] === "function" ? (m as any)[key]() : key,
+          content:
+            typeof (m as any)[key] === "function" ? (m as any)[key]() : key,
         }),
       );
     } finally {

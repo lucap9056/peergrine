@@ -13,7 +13,9 @@ const SidePagesContext = createContext<SidePages | null>(null);
 export const useSidePages = (): SidePages => {
   const context = useContext(SidePagesContext);
   if (!context) {
-    throw new Error("useSidePages must be used within a SidePagesContext.Provider");
+    throw new Error(
+      "useSidePages must be used within a SidePagesContext.Provider",
+    );
   }
   return context;
 };
